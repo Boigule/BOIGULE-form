@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية أبو بكر بويغيلي لبرامج Office</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      direction: rtl;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+
+    header img {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .admin-login-btn, .my-courses-btn {
+      background: #374151;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .admin-login-btn:hover { background: #1f2937; }
+    .my-courses-btn { background: #3b82f6; }
+    .my-courses-btn:hover { background: #2563eb; }
+
+    /* ===== NAVIGATION TABS ===== */
+    .nav-tabs {
+      background: white;
+      display: flex;
+      gap: 0;
+      padding: 0 16px;
+      border-bottom: 2px solid #e5e7eb;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .nav-tab.active {
+      color: #3b82f6;
+      border-bottom-color: #3b82f6;
+    }
+
+    .nav-tab:hover { color: #1e293b; }
+
+    /* ===== ADMIN PANEL ===== */
+    #admin-panel {
+      display: none;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-add-course, .btn-upload-snippets {
+      flex: 1;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      min-width: 200px;
+    }
+    
+    .btn-upload-snippets {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+    
+    .btn-add-course:hover, .btn-upload-snippets:hover { opacity: 0.9; }
+
+    .btn-logout {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-logout:hover { background: #dc2626; }
+
+    .payment-requests-box {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 24px;
+    }
+
+    .payment-requests-box h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .payment-item {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .payment-item-info p { margin-bottom: 4px; font-size: 0.9rem; color: #374151; }
+    .payment-item-info p strong { color: #111827; }
+    .payment-item-info .course-name { font-weight: 700; font-size: 1rem; color: #111827; }
+    .payment-item-info .date { font-size: 0.78rem; color: #9ca3af; margin-top: 6px; }
+
+    .payment-item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .btn-approve {
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+    .btn-approve:hover { background: #16a34a; }
+
+    .btn-reject {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+    .btn-reject:hover { background: #dc2626; }
+
+    /* ===== SNIPPETS BOX ===== */
+    .snippets-box {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .snippets-box h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .snippets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+    }
+
+    .snippet-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      background: #f1f5f9;
+    }
+
+    .snippet-item:hover {
+      transform: scale(1.05);
+    }
+
+    .snippet-item img, .snippet-item video {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .snippet-delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(239, 68, 68, 0.9);
+      color: white;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .snippet-delete-btn:hover {
+      background: rgba(239, 68, 68, 1);
+    }
+
+    .snippet-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 6px;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    .empty-snippets {
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+    }
+
+    .empty-snippets .icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    /* ===== COURSES GRID ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    #courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(239,68,68,0.4);
+      z-index: 5;
+    }
+
+    .course-body { padding: 20px; }
+
+    .course-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .course-body p {
+      font-size: 0.88rem;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .course-size {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-align: center;
+    }
+    .btn-buy:hover { opacity: 0.9; }
+
+    .btn-view-details {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .btn-view-details:hover { opacity: 0.9; }
+
+    .btn-download {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-download:hover { opacity: 0.9; }
+
+    /* ===== SPINNER ===== */
+    #loading-courses {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid rgba(255,255,255,0.2);
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #empty-courses {
+      display: none;
+      text-align: center;
+      padding: 80px 0;
+      color: white;
+    }
+    #empty-courses .icon { font-size: 4rem; margin-bottom: 12px; }
+    #empty-courses p { font-size: 1.4rem; font-weight: 700; }
+
+    /* ===== COURSE DETAILS MODAL ===== */
+    .course-details-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .course-details-image {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .course-details-info h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .course-details-info .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #f97316;
+      margin-bottom: 16px;
+    }
+
+    .course-details-info p {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .course-details-info .file-size {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .course-details-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== MODALS ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 32px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box.wide { max-width: 640px; }
+    .modal-box.extra-wide { max-width: 800px; }
+
+    .modal-box h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1e293b;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-box label {
+      display: block;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .modal-box input,
+    .modal-box textarea,
+    .modal-box select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      direction: rtl;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #1e293b;
+      margin-bottom: 18px;
+    }
+
+    .modal-box input:focus,
+    .modal-box textarea:focus,
+    .modal-box select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    .modal-hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: -14px;
+      margin-bottom: 18px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover:not(:disabled) { opacity: 0.9; }
+    .btn-submit:disabled { opacity: 0.5; cursor: default; }
+
+    .btn-cancel {
+      flex: 1;
+      background: #e5e7eb;
+      color: #374151;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-cancel:hover { background: #d1d5db; }
+
+    /* ===== FILE UPLOAD STYLES ===== */
+    .file-upload-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #f8fafc;
+      margin-bottom: 18px;
+    }
+
+    .file-upload-area:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .file-upload-area.dragover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    .file-upload-area .icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .file-upload-area p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .file-upload-area .hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    #file-input {
+      display: none;
+    }
+
+    .upload-progress {
+      display: none;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      color: #64748b;
+      text-align: center;
+    }
+
+    /* ===== PAYMENT MODAL ===== */
+    .payment-header { text-align: center; margin-bottom: 20px; }
+    .payment-header .emoji { font-size: 4rem; }
+    .payment-header h2 { font-size: 1.5rem; color: #1e293b; margin-top: 8px; }
+    .payment-price { font-size: 1.9rem; font-weight: 800; color: #ea580c; text-align: center; margin-bottom: 20px; }
+
+    .orange-money-box {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      border-radius: 14px;
+      padding: 22px;
+      color: white;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .orange-money-box h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
+    .number-display {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+    .orange-money-box p { font-size: 0.85rem; opacity: 0.9; }
+
+    .steps-box {
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .steps-box h4 { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 12px; }
+    .steps-box ol { padding-right: 0; list-style: none; }
+    .steps-box li { font-size: 0.88rem; color: #374151; margin-bottom: 6px; }
+
+    .contact-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .contact-box h4 { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 14px; }
+
+    .btn-submit-payment {
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 4px;
+    }
+    .btn-submit-payment:hover:not(:disabled) { opacity: 0.9; }
+    .btn-submit-payment:disabled { opacity: 0.5; cursor: default; }
+
+    .payment-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    .btn-close-payment {
+      width: 100%;
+      background: #e5e7eb;
+      color: #374151;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-close-payment:hover { background: #d1d5db; }
+
+    /* ===== SUCCESS MODAL ===== */
+    .success-inner { text-align: center; }
+    .success-inner .big-emoji { font-size: 5rem; margin-bottom: 16px; }
+    .success-inner h2 { font-size: 1.7rem; font-weight: 800; color: #1e293b; margin-bottom: 12px; }
+    .success-inner p { font-size: 1rem; color: #64748b; margin-bottom: 28px; line-height: 1.7; }
+    .btn-success-close {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-success-close:hover { opacity: 0.9; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      z-index: 999;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.35s ease;
+      max-width: 360px;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.6rem; }
+      .modal-box { padding: 24px 18px; }
+      .number-display { font-size: 1.6rem; letter-spacing: 2px; }
+      .nav-tabs { overflow-x: auto; }
+      .nav-tab { padding: 16px 16px; font-size: 0.9rem; }
+      .admin-actions { flex-direction: column; }
+      .btn-add-course, .btn-upload-snippets { min-width: auto; }
+      .snippets-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="https://i.ibb.co/60KrfwH5/image.jpg" alt="شعار الأكاديمية" onerror="this.style.display='none'">
+    <h1>أكاديمية أبو بكر بويغيلي</h1>
+    <p>تعلم برامج Office من الصفر إلى الاحتراف</p>
+    <div class="header-buttons">
+      <button class="my-courses-btn" id="my-courses-btn">📚 كورساتي</button>
+      <button class="admin-login-btn" id="admin-login-btn">🔐 دخول المشرف</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="all-courses-tab">جميع الكورسات</button>
+    <button class="nav-tab" id="my-courses-tab">كورساتي</button>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin-panel">
+    <div class="admin-actions">
+      <button class="btn-add-course" id="show-add-course-btn">➕ إضافة كورس جديد</button>
+      <button class="btn-upload-snippets" id="show-upload-snippets-btn">🎬 رفع مقتطفات</button>
+      <button class="btn-logout" id="admin-logout-btn">تسجيل خروج 🚪</button>
+    </div>
+    
+    <div class="payment-requests-box">
+      <h3>💳 طلبات الدفع المعلقة</h3>
+      <div id="payment-requests-list">
+        <p style="color:#94a3b8;text-align:center;padding:16px 0;">جاري التحميل...</p>
+      </div>
+    </div>
+
+    <div class="snippets-box">
+      <h3>🎬 مقتطفات الكورسات المرفوعة</h3>
+      <div id="snippets-list">
+        <div class="empty-snippets">
+          <div class="icon">📹</div>
+          <p>لم يتم رفع أي مقتطفات حالياً</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <main>
+    <!-- TAB: جميع الكورسات -->
+    <div id="all-courses-tab-content" class="tab-content active">
+      <div id="loading-courses"><div class="spinner"></div></div>
+      <div id="empty-courses">
+        <div class="icon">📚</div>
+        <p>لا توجد كورسات حالياً</p>
+      </div>
+      <div id="courses-grid"></div>
+    </div>
+
+    <!-- TAB: كورساتي -->
+    <div id="my-courses-tab-content" class="tab-content">
+      <div id="my-courses-grid"></div>
+    </div>
+  </main>
+
+  <!-- ===== ADMIN LOGIN MODAL ===== -->
+  <div class="modal" id="admin-login-modal">
+    <div class="modal-box">
+      <h2>🔐 دخول المشرف</h2>
+      <label for="admin-password-input">كلمة سر المشرف</label>
+      <input type="password" id="admin-password-input" placeholder="أدخل كلمة السر">
+      <div class="modal-btns">
+        <button class="btn-submit" id="admin-login-submit-btn">دخول 🚀</button>
+        <button class="btn-cancel" id="cancel-admin-login-btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADD COURSE MODAL ===== -->
+  <div class="modal" id="add-course-modal">
+    <div class="modal-box wide">
+      <h2>➕ إضافة كورس جديد</h2>
+      <label for="new-course-title">عنوان الكورس</label>
+      <input type="text" id="new-course-title" placeholder="مثال: دورة إكسيل متقدمة">
+
+      <label for="new-course-description">وصف الكورس</label>
+      <textarea id="new-course-description" rows="4" placeholder="اكتب وصفاً تفصيلياً عن محتوى الكورس..."></textarea>
+
+      <label for="new-course-image">رابط صورة الكورس 🖼️</label>
+      <input type="url" id="new-course-image" placeholder="https://example.com/image.jpg">
+
+      <label for="new-course-price">سعر الكورس 💰</label>
+      <input type="text" id="new-course-price" placeholder="مثال: 75 دينار">
+
+      <label for="new-course-download">رابط تحميل الكورس 📦</label>
+      <input type="url" id="new-course-download" placeholder="رابط Google Drive أو Dropbox">
+      <p class="modal-hint">💡 يمكنك رفع ملف ZIP على Google Drive ووضع الرابط هنا</p>
+
+      <label for="new-course-size">حجم الملف (اختياري)</label>
+      <input type="text" id="new-course-size" placeholder="مثال: 350 MB">
+
+      <div class="modal-btns">
+        <button class="btn-submit" id="submit-course-btn">💾 حفظ الكورس</button>
+        <button class="btn-cancel" id="cancel-course-btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== UPLOAD SNIPPETS MODAL ===== -->
+  <div class="modal" id="upload-snippets-modal">
+    <div class="modal-box wide">
+      <h2>🎬 رفع مقتطفات الكورسات</h2>
+      
+      <label for="snippet-course-select">اختر الكورس (اختياري)</label>
+      <select id="snippet-course-select">
+        <option value="">-- لم يتم تحديد كورس --</option>
+      </select>
+
+      <label for="snippet-title">عنوان المقتطف</label>
+      <input type="text" id="snippet-title" placeholder="مثال: شرح الدوال المتقدمة">
+
+      <label>رفع الملف (صور أو فيديوهات)</label>
+      <div class="file-upload-area" id="file-upload-area">
+        <div class="icon">📹</div>
+        <p>اسحب الملفات هنا أو انقر للاختيار</p>
+        <p class="hint">الصيغ المدعومة: JPG, PNG, MP4, WebM (حد أقصى 500MB)</p>
+      </div>
+      <input type="file" id="file-input" accept="image/jpeg,image/png,video/mp4,video/webm">
+
+      <div class="upload-progress" id="upload-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text" id="progress-text">جاري الرفع...</div>
+      </div>
+
+      <div class="modal-btns">
+        <button class="btn-submit" id="submit-snippet-btn">🚀 رفع الملف</button>
+        <button class="btn-cancel" id="cancel-snippet-btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COURSE DETAILS MODAL ===== -->
+  <div class="modal" id="course-details-modal">
+    <div class="modal-box extra-wide">
+      <h2 id="details-modal-title">تفاصيل الكورس</h2>
+      <div class="course-details-content">
+        <img id="details-course-image" class="course-details-image" src="" alt="صورة الكورس">
+        <div class="course-details-info">
+          <h3 id="details-course-title"></h3>
+          <div class="price" id="details-course-price"></div>
+          <p id="details-course-description"></p>
+          <div class="file-size" id="details-course-size"></div>
+          <div class="modal-btns">
+            <button class="btn-buy" id="details-buy-btn">💰 اشتر الآن</button>
+            <button class="btn-cancel" id="details-close-btn">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT MODAL ===== -->
+  <div class="modal" id="payment-modal">
+    <div class="modal-box wide">
+      <div class="payment-header">
+        <div class="emoji">💳</div>
+        <h2 id="payment-course-title"></h2>
+      </div>
+      <div class="payment-price" id="payment-course-price"></div>
+
+      <div class="orange-money-box">
+        <h3>الدفع عبر Orange Money</h3>
+        <div class="number-display" id="payment-orange-number">71677853</div>
+        <p>بعد الدفع، أدخل معلومات التواصل ورقم العملية أدناه</p>
+      </div>
+
+      <div class="steps-box">
+        <h4>📝 خطوات الشراء:</h4>
+        <ol>
+          <li>1️⃣ افتح تطبيق Orange Money</li>
+          <li>2️⃣ اختر "تحويل أموال"</li>
+          <li>3️⃣ أدخل الرقم أعلاه</li>
+          <li>4️⃣ أرسل المبلغ المطلوب</li>
+          <li>5️⃣ أدخل معلوماتك أدناه</li>
+        </ol>
+      </div>
+
+      <div class="contact-box">
+        <h4>✅ معلومات التواصل</h4>
+        <label for="user-phone">رقم التواصل 📱</label>
+        <input type="text" id="user-phone" placeholder="07xxxxxxxx" style="text-align:center;font-size:1.1rem;">
+
+        <label for="transaction-id">رقم العملية 💳</label>
+        <input type="text" id="transaction-id" placeholder="رقم العملية" style="text-align:center;font-size:1.1rem;font-family:monospace;">
+
+        <button class="btn-submit-payment" id="submit-payment-btn">🎉 إرسال الطلب</button>
+        <p class="payment-hint">سيتم مراجعة طلبك وإرسال رابط التحميل فوراً</p>
+      </div>
+
+      <button class="btn-close-payment" id="close-payment-btn">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="modal" id="success-modal">
+    <div class="modal-box">
+      <div class="success-inner">
+        <div class="big-emoji">✅</div>
+        <h2>تم إرسال طلبك بنجاح!</h2>
+        <p>سيتم مراجعة الدفع وإرسال رابط التحميل إلى رقم هاتفك خلال دقائق</p>
+        <button class="btn-success-close" id="close-success-btn">رائع! 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FIREBASE SCRIPT ===== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, where, onSnapshot, updateDoc, deleteDoc, doc, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js";
+
+    // ============================================================
+    // ⚠️ FIREBASE CONFIG - ضع بيانات Firebase هنا
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBL90LEYmL78WH2fcQYy2xRP9qM8scVLnI",
+      authDomain: "myacademy-c4574.firebaseapp.com",
+      projectId: "myacademy-c4574",
+      storageBucket: "myacademy-c4574.firebasestorage.app",
+      messagingSenderId: "95792047221",
+      appId: "1:95792047221:web:69c1332fc0834ee00b043c",
+      measurementId: "G-E8KM9F6NP5"
+    };
+
+    // Firebase config is now set correctly.
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // ============================================================
+    // CONSTANTS
+    // ============================================================
+    const ADMIN_PASSWORD = "mppm";
+    const ORANGE_NUMBER  = "71677853";
+    const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB
+
+    let selectedCourse = null;
+    let isAdminLoggedIn = false;
+    let currentUserPhone = null;
+    let selectedSnippetFile = null;
+
+    // ============================================================
+    // UTILITY FUNCTIONS
+    // ============================================================
+    function showToast(msg, type = 'success') {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span><span>${msg}</span>`;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    function openModal(id)  { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    // Close on backdrop click
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+
+    // ============================================================
+    // TAB NAVIGATION
+    // ============================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+
+      if (tabName === 'all-courses') {
+        document.getElementById('all-courses-tab-content').classList.add('active');
+        document.getElementById('all-courses-tab').classList.add('active');
+      } else if (tabName === 'my-courses') {
+        document.getElementById('my-courses-tab-content').classList.add('active');
+        document.getElementById('my-courses-tab').classList.add('active');
+        renderMyCourses();
+      }
+    }
+
+    document.getElementById('all-courses-tab').addEventListener('click', () => switchTab('all-courses'));
+    document.getElementById('my-courses-tab').addEventListener('click', () => switchTab('my-courses'));
+    document.getElementById('my-courses-btn').addEventListener('click', () => switchTab('my-courses'));
+
+    // ============================================================
+    // RENDER COURSES
+    // ============================================================
+    function renderCourses(coursesList) {
+      const loading = document.getElementById('loading-courses');
+      const empty   = document.getElementById('empty-courses');
+      const grid    = document.getElementById('courses-grid');
+
+      loading.style.display = 'none';
+
+      if (!coursesList || coursesList.length === 0) {
+        empty.style.display = 'block';
+        grid.innerHTML = '';
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      const sorted = [...coursesList].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      grid.innerHTML = sorted.map(course => `
+        <div class="course-card">
+          <div class="price-badge">${course.price}</div>
+          <img src="${course.image_url}" alt="${course.title}" onerror="this.style.display='none'">
+          <div class="course-body">
+            <h3>${course.title}</h3>
+            <p>${course.description}</p>
+            ${course.file_size ? `<p class="course-size">📦 ${course.file_size}</p>` : ''}
+            <button class="btn-view-details" onclick="openCourseDetails('${course.id}')">📖 عرض التفاصيل</button>
+            <button class="btn-buy" onclick="openPaymentModal('${course.id}')">💰 اشتر الآن - ${course.price}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMyCourses(purchasesList) {
+      const grid = document.getElementById('my-courses-grid');
+
+      if (!purchasesList || purchasesList.length === 0) {
+        grid.innerHTML = `
+          <div style="text-align: center; padding: 80px 0; color: white;">
+            <div style="font-size: 4rem; margin-bottom: 12px;">📚</div>
+            <p style="font-size: 1.4rem; font-weight: 700;">لم تشتري أي كورس حالياً</p>
+            <p style="font-size: 1rem; margin-top: 12px; opacity: 0.8;">ابدأ بشراء كورس الآن وابدأ رحلتك التعليمية</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+          ${purchasesList.map(purchase => `
+            <div class="course-card">
+              <div style="position: absolute; top: 14px; left: 14px; background: #10b981; color: white; padding: 8px 18px; border-radius: 10px; font-weight: 700; z-index: 5;">✅ مشتري</div>
+              <img src="${purchase.image_url}" alt="${purchase.title}" onerror="this.style.display='none'">
+              <div class="course-body">
+                <h3>${purchase.title}</h3>
+                <p>${purchase.description}</p>
+                ${purchase.file_size ? `<p class="course-size">📦 ${purchase.file_size}</p>` : ''}
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 14px;">📅 تاريخ الشراء: ${new Date(purchase.purchase_date).toLocaleDateString('ar')}</p>
+                <a href="${purchase.download_url}" target="_blank" class="btn-download">⬇️ تحميل الآن</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ============================================================
+    // LOAD COURSES FROM FIRESTORE
+    // ============================================================
+    function loadCourses() {
+      const q = query(collection(db, "courses"), orderBy("created_at", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const courses = [];
+        snapshot.forEach((doc) => {
+          courses.push({ id: doc.id, ...doc.data() });
+        });
+        renderCourses(courses);
+      });
+    }
+
+    // ============================================================
+    // LOAD MY COURSES
+    // ============================================================
+    function loadMyCourses() {
+      if (!currentUserPhone) {
+        renderMyCourses([]);
+        return;
+      }
+
+      const q = query(collection(db, "purchases"), where("phone_number", "==", currentUserPhone));
+      onSnapshot(q, async (snapshot) => {
+        const purchases = [];
+        for (const docSnap of snapshot.docs) {
+          const purchase = docSnap.data();
+          const courseDoc = await getDocs(query(collection(db, "courses"), where("id", "==", purchase.course_id)));
+          if (!courseDoc.empty) {
+            const courseData = courseDoc.docs[0].data();
+            purchases.push({
+              ...purchase,
+              title: courseData.title,
+              description: courseData.description,
+              image_url: courseData.image_url,
+              file_size: courseData.file_size,
+              download_url: courseData.download_url
+            });
+          }
+        }
+        renderMyCourses(purchases);
+      });
+    }
+
+    // ============================================================
+    // COURSE DETAILS
+    // ============================================================
+    window.openCourseDetails = async function(courseId) {
+      try {
+        const courseDoc = await getDocs(query(collection(db, "courses"), where("id", "==", courseId)));
+        if (courseDoc.empty) return;
+        
+        const course = courseDoc.docs[0].data();
+        selectedCourse = course;
+
+        document.getElementById('details-course-title').textContent = course.title;
+        document.getElementById('details-course-price').textContent = course.price;
+        document.getElementById('details-course-description').textContent = course.description;
+        document.getElementById('details-course-image').src = course.image_url;
+        document.getElementById('details-course-size').textContent = course.file_size ? `📦 حجم الملف: ${course.file_size}` : '';
+
+        openModal('course-details-modal');
+      } catch (e) {
+        showToast('خطأ في تحميل تفاصيل الكورس ❌', 'error');
+      }
+    };
+
+    document.getElementById('details-buy-btn').addEventListener('click', () => {
+      if (selectedCourse) {
+        closeModal('course-details-modal');
+        openPaymentModal(selectedCourse.id);
+      }
+    });
+
+    document.getElementById('details-close-btn').addEventListener('click', () => {
+      closeModal('course-details-modal');
+    });
+
+    // ============================================================
+    // PAYMENT MODAL
+    // ============================================================
+    window.openPaymentModal = async function(courseId) {
+      try {
+        const courseDoc = await getDocs(query(collection(db, "courses"), where("id", "==", courseId)));
+        if (courseDoc.empty) return;
+        
+        const course = courseDoc.docs[0].data();
+        selectedCourse = course;
+        document.getElementById('payment-course-title').textContent = course.title;
+        document.getElementById('payment-course-price').textContent = course.price;
+        openModal('payment-modal');
+      } catch (e) {
+        showToast('خطأ في فتح نافذة الدفع ❌', 'error');
+      }
+    };
+
+    // ============================================================
+    // ADMIN LOGIN
+    // ============================================================
+    document.getElementById('admin-login-btn').addEventListener('click', () => {
+      if (isAdminLoggedIn) {
+        isAdminLoggedIn = false;
+        document.getElementById('admin-panel').style.display = 'none';
+        document.getElementById('admin-login-btn').textContent = '🔐 دخول المشرف';
+        showToast('تم تسجيل الخروج 👋');
+      } else {
+        openModal('admin-login-modal');
+      }
+    });
+
+    document.getElementById('admin-login-submit-btn').addEventListener('click', () => {
+      const pw = document.getElementById('admin-password-input').value.trim();
+      if (pw === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-panel').style.display = 'block';
+        closeModal('admin-login-modal');
+        document.getElementById('admin-login-btn').textContent = '🔐 خروج المشرف';
+        document.getElementById('admin-password-input').value = '';
+        renderPaymentRequests();
+        loadSnippets();
+        loadCoursesForSelect();
+        showToast('مرحباً بك! 🎉');
+      } else {
+        showToast('كلمة السر غير صحيحة ❌', 'error');
+      }
+    });
+
+    document.getElementById('cancel-admin-login-btn').addEventListener('click', () => {
+      closeModal('admin-login-modal');
+      document.getElementById('admin-password-input').value = '';
+    });
+
+    document.getElementById('admin-logout-btn').addEventListener('click', () => {
+      isAdminLoggedIn = false;
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('admin-login-btn').textContent = '🔐 دخول المشرف';
+      showToast('تم تسجيل الخروج 👋');
+    });
+
+    // ============================================================
+    // ADD COURSE
+    // ============================================================
+    document.getElementById('show-add-course-btn').addEventListener('click', () => {
+      openModal('add-course-modal');
+    });
+
+    document.getElementById('cancel-course-btn').addEventListener('click', () => {
+      closeModal('add-course-modal');
+      document.getElementById('add-course-modal').querySelectorAll('input, textarea').forEach(el => el.value = '');
+    });
+
+    document.getElementById('submit-course-btn').addEventListener('click', async () => {
+      const title  = document.getElementById('new-course-title').value.trim();
+      const desc   = document.getElementById('new-course-description').value.trim();
+      const img    = document.getElementById('new-course-image').value.trim();
+      const price  = document.getElementById('new-course-price').value.trim();
+      const dl     = document.getElementById('new-course-download').value.trim();
+      const size   = document.getElementById('new-course-size').value.trim();
+
+      if (!title || !desc || !img || !price || !dl) {
+        showToast('يرجى ملء جميع الحقول المطلوبة ❌', 'error');
+        return;
+      }
+
+      try {
+        const docRef = await addDoc(collection(db, "courses"), {
+          id: Date.now().toString(),
+          title, description: desc, image_url: img, price,
+          download_url: dl, file_size: size,
+          created_at: new Date().toISOString()
+        });
+        
+        closeModal('add-course-modal');
+        document.getElementById('add-course-modal').querySelectorAll('input, textarea').forEach(el => el.value = '');
+        loadCoursesForSelect();
+        showToast('تم إضافة الكورس بنجاح! 🎉');
+      } catch (e) {
+        showToast('خطأ في إضافة الكورس ❌', 'error');
+        console.error(e);
+      }
+    });
+
+    // ============================================================
+    // UPLOAD SNIPPETS
+    // ============================================================
+    document.getElementById('show-upload-snippets-btn').addEventListener('click', () => {
+      selectedSnippetFile = null;
+      document.getElementById('snippet-title').value = '';
+      document.getElementById('snippet-course-select').value = '';
+      document.getElementById('upload-progress').style.display = 'none';
+      openModal('upload-snippets-modal');
+    });
+
+    document.getElementById('cancel-snippet-btn').addEventListener('click', () => {
+      closeModal('upload-snippets-modal');
+      selectedSnippetFile = null;
+    });
+
+    // File upload area drag and drop
+    const uploadArea = document.getElementById('file-upload-area');
+    const fileInput = document.getElementById('file-input');
+
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleFileSelect(files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleFileSelect(e.target.files[0]);
+      }
+    });
+
+    function handleFileSelect(file) {
+      const validTypes = ['image/jpeg', 'image/png', 'video/mp4', 'video/webm'];
+      
+      if (!validTypes.includes(file.type)) {
+        showToast('نوع الملف غير مدعوم ❌', 'error');
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE) {
+        showToast('حجم الملف كبير جداً (حد أقصى 500MB) ❌', 'error');
+        return;
+      }
+
+      selectedSnippetFile = file;
+      uploadArea.innerHTML = `<div style="color: #10b981; font-weight: 700;">✅ ${file.name}</div>`;
+      showToast(`تم اختيار الملف: ${file.name} ✅`);
+    }
+
+    document.getElementById('submit-snippet-btn').addEventListener('click', async () => {
+      if (!selectedSnippetFile) {
+        showToast('يرجى اختيار ملف ❌', 'error');
+        return;
+      }
+
+      const title = document.getElementById('snippet-title').value.trim();
+      const courseId = document.getElementById('snippet-course-select').value;
+
+      if (!title) {
+        showToast('يرجى إدخال عنوان المقتطف ❌', 'error');
+        return;
+      }
+
+      try {
+        document.getElementById('upload-progress').style.display = 'block';
+        
+        const fileName = `snippets/${Date.now()}_${selectedSnippetFile.name}`;
+        const storageRef = ref(storage, fileName);
+        const uploadTask = uploadBytesResumable(storageRef, selectedSnippetFile);
+
+        uploadTask.on('state_changed',
+          (snapshot) => {
+            const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `جاري الرفع: ${Math.round(progress)}%`;
+          },
+          (error) => {
+            showToast('خطأ في رفع الملف ❌', 'error');
+            console.error(error);
+          },
+          async () => {
+            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            
+            await addDoc(collection(db, "snippets"), {
+              id: Date.now().toString(),
+              title: title,
+              course_id: courseId || null,
+              file_url: downloadURL,
+              file_type: selectedSnippetFile.type.startsWith('image') ? 'image' : 'video',
+              file_name: selectedSnippetFile.name,
+              uploaded_at: new Date().toISOString()
+            });
+
+            closeModal('upload-snippets-modal');
+            selectedSnippetFile = null;
+            document.getElementById('upload-progress').style.display = 'none';
+            uploadArea.innerHTML = `<div class="icon">📹</div><p>اسحب الملفات هنا أو انقر للاختيار</p><p class="hint">الصيغ المدعومة: JPG, PNG, MP4, WebM (حد أقصى 500MB)</p>`;
+            loadSnippets();
+            showToast('تم رفع المقتطف بنجاح! 🎉');
+          }
+        );
+      } catch (e) {
+        showToast('خطأ في رفع المقتطف ❌', 'error');
+        console.error(e);
+      }
+    });
+
+    // ============================================================
+    // LOAD SNIPPETS
+    // ============================================================
+    function loadSnippets() {
+      const list = document.getElementById('snippets-list');
+      const q = query(collection(db, "snippets"), orderBy("uploaded_at", "desc"));
+
+      onSnapshot(q, (snapshot) => {
+        if (snapshot.empty) {
+          list.innerHTML = `
+            <div class="empty-snippets">
+              <div class="icon">📹</div>
+              <p>لم يتم رفع أي مقتطفات حالياً</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '<div class="snippets-grid">';
+        snapshot.forEach((doc) => {
+          const snippet = doc.data();
+          const isImage = snippet.file_type === 'image';
+          const media = isImage 
+            ? `<img src="${snippet.file_url}" alt="${snippet.title}">`
+            : `<video src="${snippet.file_url}" controls></video>`;
+          
+          html += `
+            <div class="snippet-item">
+              ${media}
+              <div class="snippet-label">${snippet.title}</div>
+              <button class="snippet-delete-btn" onclick="deleteSnippet('${doc.id}', '${snippet.file_url}')">🗑️</button>
+            </div>
+          `;
+        });
+        html += '</div>';
+        list.innerHTML = html;
+      });
+    }
+
+    window.deleteSnippet = async function(snippetId, fileUrl) {
+      if (!confirm('هل تريد حذف هذا المقتطف؟')) return;
+
+      try {
+        // Delete from Firestore
+        await deleteDoc(doc(db, "snippets", snippetId));
+
+        // Delete from Storage
+        try {
+          const fileRef = ref(storage, fileUrl);
+          await deleteObject(fileRef);
+        } catch (e) {
+          console.log('File already deleted or URL is external');
+        }
+
+        loadSnippets();
+        showToast('تم حذف المقتطف بنجاح ✅');
+      } catch (e) {
+        showToast('خطأ في حذف المقتطف ❌', 'error');
+        console.error(e);
+      }
+    };
+
+    // ============================================================
+    // LOAD COURSES FOR SELECT
+    // ============================================================
+    function loadCoursesForSelect() {
+      const select = document.getElementById('snippet-course-select');
+      const q = query(collection(db, "courses"), orderBy("created_at", "desc"));
+
+      onSnapshot(q, (snapshot) => {
+        let html = '<option value="">-- لم يتم تحديد كورس --</option>';
+        snapshot.forEach((doc) => {
+          const course = doc.data();
+          html += `<option value="${course.id}">${course.title}</option>`;
+        });
+        select.innerHTML = html;
+      });
+    }
+
+    // ============================================================
+    // PAYMENT REQUESTS
+    // ============================================================
+    function renderPaymentRequests() {
+      const list = document.getElementById('payment-requests-list');
+      const q = query(collection(db, "payments"), where("is_verified", "==", false));
+      
+      onSnapshot(q, async (snapshot) => {
+        if (snapshot.empty) {
+          list.innerHTML = '<p style="color:#94a3b8;text-align:center;padding:16px 0;">لا توجد طلبات معلقة ✅</p>';
+          return;
+        }
+
+        let html = '';
+        for (const docSnap of snapshot.docs) {
+          const payment = docSnap.data();
+          const courseDoc = await getDocs(query(collection(db, "courses"), where("id", "==", payment.course_id)));
+          const courseName = courseDoc.empty ? 'كورس محذوف' : courseDoc.docs[0].data().title;
+
+          html += `
+          <div class="payment-item">
+            <div class="payment-item-info">
+              <p class="course-name">${courseName}</p>
+              <p>📱 رقم الهاتف: <strong>${payment.phone_number}</strong></p>
+              <p>💳 رقم العملية: <strong>${payment.transaction_id}</strong></p>
+              <p class="date">📅 ${new Date(payment.payment_date).toLocaleString('ar')}</p>
+            </div>
+            <div class="payment-item-actions">
+              <button class="btn-approve" onclick="approvePayment('${docSnap.id}', '${payment.course_id}', '${payment.phone_number}')">✅ قبول</button>
+              <button class="btn-reject"  onclick="rejectPayment('${docSnap.id}')">❌ رفض</button>
+            </div>
+          </div>
+          `;
+        }
+        list.innerHTML = html;
+      });
+    }
+
+    window.approvePayment = async function(paymentId, courseId, phoneNumber) {
+      try {
+        const paymentRef = doc(db, "payments", paymentId);
+        await updateDoc(paymentRef, { is_verified: true });
+
+        const courseDoc = await getDocs(query(collection(db, "courses"), where("id", "==", courseId)));
+        if (!courseDoc.empty) {
+          const courseData = courseDoc.docs[0].data();
+          await addDoc(collection(db, "purchases"), {
+            course_id: courseId,
+            phone_number: phoneNumber,
+            purchase_date: new Date().toISOString(),
+            title: courseData.title,
+            description: courseData.description,
+            image_url: courseData.image_url,
+            file_size: courseData.file_size,
+            download_url: courseData.download_url
+          });
+        }
+
+        showToast('تم قبول الدفع وإضافة الكورس للمستخدم! ✅');
+      } catch (e) {
+        showToast('خطأ في قبول الدفع ❌', 'error');
+        console.error(e);
+      }
+    };
+
+    window.rejectPayment = async function(paymentId) {
+      try {
+        await deleteDoc(doc(db, "payments", paymentId));
+        showToast('تم رفض الطلب');
+      } catch (e) {
+        showToast('خطأ في رفض الطلب ❌', 'error');
+        console.error(e);
+      }
+    };
+
+    // ============================================================
+    // PAYMENT FORM
+    // ============================================================
+    document.getElementById('submit-payment-btn').addEventListener('click', async () => {
+      if (!selectedCourse) return;
+
+      const phone = document.getElementById('user-phone').value.trim();
+      const txId  = document.getElementById('transaction-id').value.trim();
+
+      if (!phone || !txId) {
+        showToast('يرجى إدخال جميع البيانات ❌', 'error');
+        return;
+      }
+
+      try {
+        currentUserPhone = phone;
+        await addDoc(collection(db, "payments"), {
+          course_id: selectedCourse.id,
+          phone_number: phone,
+          transaction_id: txId,
+          payment_date: new Date().toISOString(),
+          is_verified: false
+        });
+
+        closeModal('payment-modal');
+        document.getElementById('user-phone').value = '';
+        document.getElementById('transaction-id').value = '';
+        openModal('success-modal');
+      } catch (e) {
+        showToast('خطأ في إرسال الطلب ❌', 'error');
+        console.error(e);
+      }
+    });
+
+    document.getElementById('close-payment-btn').addEventListener('click', () => {
+      closeModal('payment-modal');
+    });
+
+    document.getElementById('close-success-btn').addEventListener('click', () => {
+      closeModal('success-modal');
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    setTimeout(() => {
+      loadCourses();
+    }, 500);
+  </script>
+
+  <!-- ===== BOTPRESS CHATBOT WIDGET ===== -->
+  <div id="botpress-widget-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 99;">
+    <!-- Chat Button -->
+    <button id="botpress-toggle-btn" style="
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    ">
+      💬
+    </button>
+
+    <!-- Chat Window -->
+    <iframe
+      id="botpress-iframe"
+      src="https://cdn.botpress.cloud/webchat/v3.5/shareable.html?configUrl=https://files.bpcontent.cloud/2025/12/28/23/20251228232613-9C1O3ESK.json"
+      style="
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 400px;
+        height: 600px;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 5px 40px rgba(0,0,0,0.2);
+        background: white;
+        display: none;
+        z-index: 99;
+      "
+      allow="microphone; camera"
+    ></iframe>
+  </div>
+
+  <script>
+    // Botpress Widget Toggle
+    const botpressBtn = document.getElementById('botpress-toggle-btn');
+    const botpressIframe = document.getElementById('botpress-iframe');
+    let isChatOpen = false;
+
+    botpressBtn.addEventListener('click', () => {
+      isChatOpen = !isChatOpen;
+      botpressIframe.style.display = isChatOpen ? 'block' : 'none';
+      botpressBtn.style.transform = isChatOpen ? 'scale(1.1)' : 'scale(1)';
+    });
+
+    // Close chat when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#botpress-widget-container') && isChatOpen) {
+        isChatOpen = false;
+        botpressIframe.style.display = 'none';
+        botpressBtn.style.transform = 'scale(1)';
+      }
+    });
+
+    // Hover effect
+    botpressBtn.addEventListener('mouseenter', () => {
+      if (!isChatOpen) {
+        botpressBtn.style.transform = 'scale(1.1)';
+      }
+    });
+
+    botpressBtn.addEventListener('mouseleave', () => {
+      if (!isChatOpen) {
+        botpressBtn.style.transform = 'scale(1)';
+      }
+    });
+  </script>
+</body>
+</html>
